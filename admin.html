@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earn Craft | පාලක පැනලය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <nav class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">EC</span>
+        <span><strong>Earn Craft</strong><small>පාලක පැනලය</small></span>
+      </a>
+      <div class="admin-top-actions">
+        <a class="btn ghost" href="index.html">website එකට යන්න</a>
+        <button class="btn danger ghost" id="adminLogoutBtn" hidden>පිටවන්න</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-login-shell" id="adminLoginShell">
+      <div class="admin-login-card">
+        <span class="badge">පාලක පිවිසුම</span>
+        <h1>Earn Craft Admin Panel</h1>
+        <p>මෙම demo පාලක panel එකේ sections දෙකක් ඇත: Earn Craft video buying සහ Earn Hub lifetime access.</p>
+        <form id="adminLoginForm" class="stack-form">
+          <label>පාලක ඊමේල්<input type="email" id="adminEmail" required value="admin@earncraft.lk" /></label>
+          <label>රහස් code<input type="password" id="adminCode" required value="1234" /></label>
+          <button class="btn primary full" type="submit">පාලක ලෙස පිවිසෙන්න</button>
+        </form>
+        <p class="small-note">Demo login: admin@earncraft.lk / 1234</p>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" hidden>
+      <aside class="admin-sidebar">
+        <div class="admin-profile">
+          <div class="avatar">EC</div>
+          <strong>Earn Craft Admin</strong>
+          <span>sections දෙකක් පාලනය කරයි</span>
+        </div>
+        <button class="side-tab active" data-panel="overview">සමස්ත තොරතුරු</button>
+        <button class="side-tab" data-panel="craftAdmin">Earn Craft කොටස</button>
+        <button class="side-tab" data-panel="hubAdmin">Earn Hub කොටස</button>
+      </aside>
+
+      <div class="admin-content">
+        <section class="admin-page active" id="overview">
+          <div class="admin-title">
+            <div><p class="eyebrow">සමස්ත පාලනය</p><h2>පාලක Dashboard</h2></div>
+            <button class="btn secondary" id="resetDemoBtn">Demo data නැවත සකසන්න</button>
+          </div>
+          <div class="admin-stat-grid" id="adminStats"></div>
+          <div class="info-banner">
+            <strong>වැදගත්:</strong> Earn Craft video access requests සහ Earn Hub lifetime requests එකිනෙකට වෙනමයි. එක් user login එකක් දෙකටම භාවිතා නොවේ.
+          </div>
+        </section>
+
+        <section class="admin-page" id="craftAdmin">
+          <div class="admin-title"><div><p class="eyebrow">Section 01</p><h2>Earn Craft වීඩියෝ මිලදී ගැනීම</h2></div></div>
+          <div class="admin-two-col">
+            <div class="admin-box">
+              <h3>නව Earn Craft වීඩියෝවක් එකතු කරන්න</h3>
+              <form id="craftVideoForm" class="stack-form">
+                <label>වීඩියෝ නම<input type="text" id="craftVideoTitle" required placeholder="උදා: Content Writing මූලික පාඩම" /></label>
+                <label>කෙටි විස්තරය<textarea id="craftVideoDesc" rows="3" required></textarea></label>
+                <label>මිල<input type="text" id="craftVideoPrice" required placeholder="LKR XXXX" /></label>
+                <label>වීඩියෝ link / placeholder<input type="text" id="craftVideoUrl" required placeholder="https://example.com/video" /></label>
+                <button class="btn primary" type="submit">වීඩියෝව එකතු කරන්න</button>
+              </form>
+            </div>
+            <div class="admin-box">
+              <h3>Earn Craft වීඩියෝ ලැයිස්තුව</h3>
+              <div id="craftVideoAdminList" class="admin-list"></div>
+            </div>
+          </div>
+          <div class="admin-box mt">
+            <h3>Earn Craft video access requests</h3>
+            <div id="craftRequestsTable" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <section class="admin-page" id="hubAdmin">
+          <div class="admin-title"><div><p class="eyebrow">Section 02</p><h2>Earn Hub ජීවිත කාලීන ප්‍රවේශය</h2></div></div>
+          <div class="admin-two-col">
+            <div class="admin-box">
+              <h3>Earn Hub වීඩියෝ upload කරන්න</h3>
+              <form id="hubVideoForm" class="stack-form">
+                <label>Hub වීඩියෝ නම<input type="text" id="hubVideoTitle" required placeholder="උදා: Micro Job Safety Guide" /></label>
+                <label>විස්තරය<textarea id="hubVideoDesc" rows="3" required></textarea></label>
+                <label>වීඩියෝ link / placeholder<input type="text" id="hubVideoUrl" required placeholder="https://example.com/hub-video" /></label>
+                <button class="btn primary" type="submit">Hub video එකතු කරන්න</button>
+              </form>
+            </div>
+            <div class="admin-box">
+              <h3>Micro job එකතු කරන්න</h3>
+              <form id="microJobForm" class="stack-form">
+                <label>වැඩ නම<input type="text" id="jobTitle" required placeholder="උදා: Sinhala typing task" /></label>
+                <label>වර්ගය<input type="text" id="jobCategory" required placeholder="උදා: Data Entry" /></label>
+                <label>ගෙවීම් placeholder<input type="text" id="jobPay" required placeholder="LKR XXX" /></label>
+                <label>විස්තරය<textarea id="jobDesc" rows="3" required></textarea></label>
+                <button class="btn primary" type="submit">Micro job එකතු කරන්න</button>
+              </form>
+            </div>
+          </div>
+          <div class="admin-box mt">
+            <h3>Earn Hub lifetime access requests</h3>
+            <div id="hubRequestsTable" class="table-wrap"></div>
+          </div>
+          <div class="admin-two-col mt">
+            <div class="admin-box"><h3>Hub videos</h3><div id="hubVideoAdminList" class="admin-list"></div></div>
+            <div class="admin-box"><h3>Micro jobs</h3><div id="microJobAdminList" class="admin-list"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
